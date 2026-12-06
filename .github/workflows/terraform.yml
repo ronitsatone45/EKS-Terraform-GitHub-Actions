@@ -52,12 +52,13 @@ jobs:
         with:
           path: |
             ~/.terraform.d/plugin-cache
+            .terraform
           key: ${{ runner.os }}-terraform-${{ hashFiles('**/*.tf') }}
           restore-keys: |
             ${{ runner.os }}-terraform-
 
       - name: Terraform Init
-        run: terraform init -reconfigure
+        run: terraform init
 
       - name: Terraform Format Check
         run: terraform fmt -check -diff
